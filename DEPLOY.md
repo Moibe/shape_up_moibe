@@ -13,7 +13,7 @@
 | Repo | Para | Destino | Mecanismo de deploy |
 |------|------|---------|---------------------|
 | `Moibe/shape_up` (este) | Buzzword (clientes de la agencia) | **Servidor interno** `172.10.30.15` | pull vía **webhook-central** (:8090) |
-| `Moibe/shape_up_moibe` | Mis proyectos | **Droplet DO** `gradioFish` (165.22.53.200) | push vía **GitHub Action** (SSH) |
+| `Moibe/shape_up_moibe` | Mis proyectos | **Droplet DO** `moibe-nyc3` (129.212.154.247) | push vía **GitHub Action** (SSH) |
 
 `shape_up` = **fuente de verdad**: aquí se desarrolla. `shape_up_moibe` = **espejo**.
 
@@ -72,7 +72,7 @@ Reusa el patrón que `shape_up` tiene hoy (`.github/workflows/deploy.yml`), adap
 2. **Puerto**: usar uno propio en el droplet (sugerido **3201**; debe ser único por app).
    Nota: cuando Buzzword salga del droplet (§3), el 3200 queda libre, pero conviene
    dar a moibe su propio puerto igual.
-3. **Secrets del repo** (GitHub → Settings → Secrets): `SSH_HOST` (165.22.53.200),
+3. **Secrets del repo** (GitHub → Settings → Secrets): `SSH_HOST` (129.212.154.247),
    `SSH_USER` (root), `SSH_PRIVATE_KEY`. Mismos que los demás proyectos del droplet.
 4. **`.env` en el droplet** (`~/code/shape_up_moibe/.env`, se crea a mano la 1ª vez):
    `PORT=3201`, `HOST=127.0.0.1`, `ORIGIN=https://<dominio-moibe>`,
